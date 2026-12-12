@@ -1,0 +1,35 @@
+{
+  "priority": [
+    "primary",
+    "standby"
+  ],
+  "threshold": 2,
+  "snapshots": [
+    {
+      "at": 1,
+      "health": {
+        "primary": true,
+        "standby": true
+      },
+      "fenced": []
+    },
+    {
+      "at": 2,
+      "health": {
+        "primary": true,
+        "standby": true
+      },
+      "fenced": []
+    },
+    {
+      "at": 3,
+      "health": {
+        "primary": false,
+        "standby": true
+      },
+      "fenced": [
+        "primary"
+      ]
+    }
+  ]
+}

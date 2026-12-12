@@ -1,0 +1,18 @@
+# UnlimitedBD HA Controller
+
+> Maintain a persistent, fail-closed local high-availability recommendation state with monotonic health snapshots, standby qualification and explicit fencing evidence.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Core](core.py)
+- [CLI](tool.py)
+- [Tests](test_core.py)
+- [License](LICENSE)
+
+Inputs: A local SQLite state path, ordered priority roster, complete timestamped health observations, consecutive qualification threshold and explicit fencing evidence per previous owner.
+
+Outputs: Current recommended owner, monotonically increasing recommendation epoch and blocked or transition reason.
+
+Limits: Recommendation state only, no real fencing, quorum, route changes, process takeover or execution authority. Fencing evidence is supplied by the operator and not independently verified. Single local store; never use as a distributed lock.

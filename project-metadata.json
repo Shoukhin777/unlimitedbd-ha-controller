@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-ha-controller",
+  "title": "UnlimitedBD HA Controller",
+  "summary": "Maintain a persistent, fail-closed local high-availability recommendation state with monotonic health snapshots, standby qualification and explicit fencing evidence.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py example.json --db state.sqlite",
+    "inputs": "A local SQLite state path, ordered priority roster, complete timestamped health observations, consecutive qualification threshold and explicit fencing evidence per previous owner.",
+    "outputs": "Current recommended owner, monotonically increasing recommendation epoch and blocked or transition reason.",
+    "limitations": "Recommendation state only, no real fencing, quorum, route changes, process takeover or execution authority. Fencing evidence is supplied by the operator and not independently verified. Single local store; never use as a distributed lock."
+  },
+  "source_files": [
+    "core.py",
+    "tool.py",
+    "example.json"
+  ],
+  "test_files": [
+    "test_core.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "high-availability",
+    "failover",
+    "state-machine",
+    "sqlite",
+    "reliability",
+    "python",
+    "open-source",
+    "unlimitedbd-labs",
+    "automation"
+  ],
+  "hashtags": [
+    "#HighAvailability",
+    "#Failover",
+    "#StateMachine",
+    "#Sqlite",
+    "#Reliability",
+    "#Python",
+    "#OpenSource",
+    "#UnlimitedbdLabs",
+    "#Automation"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Maintain a persistent, fail-closed local high-availability recommendation state with monotonic health snapshots, standby qualification and explicit fencing evidence. Inputs: A local SQLite state path, ordered priority roster, complete timestamped health observations, consecutive qualification threshold and explicit fencing evidence per previous owner. Outputs: Current recommended owner, monotonically increasing recommendation epoch and blocked or transition reason. Limits: Recommendation state only, no real fencing, quorum, route changes, process takeover or execution authority. Fencing evidence is supplied by the operator and not independently verified. Single local store; never use as a distributed lock.",
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not execution authorization."
+}
